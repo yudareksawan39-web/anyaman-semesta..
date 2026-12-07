@@ -69,3 +69,13 @@ body.dark{--bg:#101a2a;--paper:#17263a;--paper2:#20344b;--ink:#f4ead8;--muted:#c
 .game-back{margin:0 0 16px;}
 @media(max-width:900px){.home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){.home-minimal{min-height:0;padding:26px 21px;}.home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.home-shortcuts .feature-card{padding:16px;min-height:145px;}.home-shortcuts .feature-card h3{font-size:1rem;}.home-shortcuts .feature-card p{font-size:.78rem;}.home-book-note{font-size:.85rem;}}
+
+/* Galeri foto (V10): placeholder modal, tombol coba lagi, dan kredit foto */
+.photo-placeholder { display:grid;place-items:center;text-align:center;min-height:180px;border-radius:18px;background:var(--paper2);color:var(--muted);padding:18px;margin:10px 0 18px;line-height:1.6 }
+.btn-link { background:none;border:0;padding:0;color:var(--gold2);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer }
+.photo-credit { display:block;margin:12px 0 0;color:var(--muted);font-size:.72rem;line-height:1.5 }
+.photo-credit a { color:var(--gold2) }
+/* Baris aksi kartu galeri: tautan dan tombol Studio sejajar */
+.motif-card-body .inline-actions { align-items:center;gap:8px 14px;margin-top:14px }
+.motif-card-body .inline-actions .btn { padding:8px 13px;margin:0 }
+.motif-image.is-error:after { content:'Foto belum dapat dimuat' }

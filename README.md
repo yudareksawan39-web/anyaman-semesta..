@@ -1,79 +1,90 @@
-# Anyaman Semesta Interaktif — V3
+# Anyaman Semesta — Versi 10
 
-Versi pengembangan web app Anyaman Semesta. Proyek ini siap dibuka dan diuji di VS Code, tetapi **belum berupa APK Android**.
+Aplikasi belajar interaktif berbasis web yang menjadikan motif tekstil dan ragam hias Sulawesi Selatan sebagai pintu masuk ke matematika: pola, simetri, refleksi, rotasi, translasi, dan dilatasi. Aplikasi ini dijalankan di VS Code melalui Live Server. Pembungkusan menjadi APK Android belum dilakukan.
 
-## Perubahan V3
-- Sampul pembuka menggunakan foto ketiga yang dikirim pengguna.
-- Logo pada layar pembuka dan ikon web app menggunakan foto kedua yang dikirim pengguna.
-- Beranda memakai foto panorama pertama sebagai latar bagian “Temukan matematika di balik keindahan motif”.
-- Palet visual dipusatkan pada tiga warna: cokelat kayu, biru laut, dan emas.
-- Mode gelap dibuat permanen.
-- Materi keenam bab diperluas dengan bagian tambahan, aktivitas, pengujian geometri, dan panduan membaca sumber secara kritis.
-- Galeri diperluas menjadi lebih dari 130 entri motif/tema lintas wilayah Indonesia, dari Aceh sampai Papua. Kartu galeri kini mencari foto dari Wikimedia Commons secara bertahap saat kartu terlihat di layar; bila foto tidak ditemukan, sketsa lokal tetap menjadi cadangan.
-- Galeri mencantumkan tautan sumber dan atribusi foto ketika metadata tersedia. Hasil pencarian otomatis dapat tidak cocok persis dengan motif yang dicari, sehingga pengguna harus memeriksa judul, asal, dan lisensi pada halaman Wikimedia Commons atau sumber budaya terkait.
-- Animasi kartu, logo, dan perpindahan halaman diperhalus; tombol navigasi dinamis menggunakan event delegation agar tombol yang dirender ulang tetap dapat ditekan.
-- Permainan kuis, mencocokkan, transformasi, pengubinan, dan menyusun langkah tetap tersedia.
-- Ikon aplikasi dan manifest web ditambahkan untuk memudahkan tahap pemasangan/pengemasan berikutnya.
+## Isi aplikasi
+
+- **Ruang Belajar**: enam bab materi dari buku Anyaman Semesta, lengkap dengan aktivitas dan rujukan.
+- **Galeri Motif**: sembilan motif Sulawesi Selatan dengan cerita budaya, pertanyaan matematika, dan foto nyata (lihat bagian Galeri Foto).
+- **Studio Kreasi**: eksplorasi pola dengan rotasi, refleksi, translasi, dan dilatasi. Foto motif dapat dipakai sebagai unit pola dan disimpan sebagai PNG.
+- **Game**: kuis, pasangan istilah, tebak transformasi, pengubinan, dan urutan langkah GeoGebra.
+- **Glosarium**, **Referensi**, dan **Tentang Aplikasi**.
 
 ## Menjalankan di VS Code
-1. Ekstrak ZIP ke folder yang mudah ditemukan.
+
+1. Ekstrak file ZIP ke folder yang mudah ditemukan.
 2. Buka folder tersebut di VS Code.
-3. Jalankan `index.html` menggunakan ekstensi Live Server (disarankan), lalu pilih **Open with Live Server**.
-4. Uji tombol Mulai, menu, semua halaman, pencarian galeri, materi, studio, dan tiap permainan.
+3. Pasang ekstensi **Live Server**, lalu klik kanan `index.html` dan pilih **Open with Live Server**.
 
-## Penting tentang galeri
-Katalog ini adalah **katalog awal yang luas, bukan inventaris final semua motif batik Indonesia**. Tidak ada satu daftar tunggal yang dapat menjamin seluruh variasi batik lokal, motif keluarga/perajin, dan nama daerah telah tercakup. Untuk menjaga akurasi budaya, deskripsi yang belum diverifikasi ditandai sebagai pengantar eksplorasi. Sketsa lokal bukan dokumentasi kain autentik. Saat online, aplikasi mencoba menemukan foto dari Wikimedia Commons per nama motif; jika tidak ada hasil, sketsa lokal digunakan. Foto dimuat dari web dan tidak dibundel ke ZIP. Hasil otomatis perlu diverifikasi karena pencarian bisa menemukan foto yang hanya berkaitan secara umum. Periksa atribusi dan lisensi di halaman sumber sebelum mengunduh, membundel, atau mendistribusikannya. Koneksi internet diperlukan untuk memuat foto web.
+Jalankan melalui Live Server, bukan dengan membuka `index.html` langsung. Foto galeri dimuat dari internet, dan sebagian browser membatasi skrip serta penyimpanan lokal saat dibuka dari `file://`.
 
-## Membuat APK
-V3 ini masih proyek web. Setelah pengujian fungsi selesai, proyek dapat dibungkus menjadi APK Android memakai Capacitor atau WebView Android. Proses itu perlu konfigurasi Android, pengujian pada perangkat, dan pemeriksaan apakah gambar eksternal memerlukan internet.
+## Galeri Foto
 
-## Pemeriksaan teknis yang dilakukan
-- Sintaks `script.js` diperiksa dengan `node --check`.
-- File ikon, gambar, manifest, dan sketsa galeri disertakan secara lokal.
-- Pengujian interaksi lengkap pada perangkat Android belum dilakukan; mohon uji tombol, galeri, dan permainan melalui Live Server sebelum dibungkus menjadi APK.
+Galeri menampilkan foto nyata, bukan gambar buatan aplikasi. Foto dicari dengan urutan berikut:
 
+1. **Foto kurasi.** Foto yang Anda pilih sendiri dan sudah diperiksa lisensinya. Disimpan di `curated-photos.js`.
+2. **Wikimedia Commons.** Dicari otomatis berdasarkan nama motif. Foto hanya dipakai jika judulnya memuat kata khas dari nama motif. Judul, lisensi, dan pencipta ditampilkan di bawah foto.
+3. **Tidak ditemukan.** Kartu menampilkan "Foto belum ditemukan" dan tombol **Google Images** untuk mencari sendiri. Aplikasi tidak menampilkan gambar pengganti.
 
-### Perbaikan galeri V3.1
-Semua 127 aset SVG sketsa edukatif yang dirujuk kartu katalog disertakan di `assets/gallery/`, sehingga kartu tidak lagi kosong saat dibuka offline. Sketsa ini adalah ilustrasi geometri, bukan foto kain batik autentik. Foto autentik memerlukan sumber gambar yang sesuai dan izin penggunaan.
+### Mengapa tidak ada pencarian Google Images otomatis
 
-### Pembaruan galeri dan Studio
-- Setiap kartu galeri memiliki tombol **Studio** untuk mengirim motif yang dipilih ke Studio Kreasi.
-- Studio dapat memutar, mencerminkan, menggeser, memperbesar/memperkecil, memberi tint warna, dan mengekspor kanvas sebagai PNG. Foto eksternal bergantung pada izin CORS dari host; jika host membatasi ekspor, gunakan sketsa lokal atau buka sumber foto.
-- Foto autentik dicari secara bertahap lewat API Wikimedia Commons untuk menghindari ratusan permintaan serentak. Nama file, halaman sumber, dan lisensi ditampilkan ketika tersedia.
+Google tidak menyediakan jalur resmi bagi pengembang baru untuk mengambil hasil Google Images. Custom Search JSON API, yang dulu dapat dipakai untuk pencarian gambar, tidak tersedia untuk pelanggan baru dan dijadwalkan dihentikan pada 1 Januari 2027. Mengambil hasil langsung dari halaman Google Images bertentangan dengan ketentuan layanan Google, sehingga tidak dilakukan di aplikasi ini.
 
+### Menambahkan foto dari Google Images (kurasi)
 
-## Pembaruan V5
-- Logo bulat di sebelah tombol menu adalah sakelar musik. Tekan sekali untuk memutar, tekan lagi untuk menghentikan dan mengulang dari awal. Audio berasal dari file yang dikirim pengguna (`assets/lagu-pengguna.mp3`).
-- Materi setiap bab diperluas dengan contoh, rumus, aktivitas investigasi, dan tautan rujukan lanjutan.
-- Galeri katalog memiliki 142 kartu/entri penelusuran dan tiap kartu memiliki sketsa SVG lokal sebagai cadangan jika foto daring gagal dimuat; foto Commons tetap perlu diverifikasi kecocokan motif, asal, dan lisensinya. Koneksi internet diperlukan untuk foto daring.
-- Kartu permainan diberi animasi ringan dan tetap memperhatikan pengaturan reduced-motion perangkat.
+1. Pada kartu motif, tekan **Google Images**, lalu pilih foto yang sesuai dengan nama motif.
+2. Buka halaman sumber foto tersebut dan periksa lisensi serta izin pemakaiannya. Foto di Google Images umumnya dilindungi hak cipta, jadi hanya tambahkan foto yang memang boleh digunakan.
+3. Buka `curated-photos.js` dan isi entri untuk motif tersebut:
+   - `url`: klik kanan foto, lalu pilih **Salin alamat gambar**
+   - `pageUrl`: alamat halaman sumbernya
+   - `title`, `license`, `author`: sesuai keterangan di sumber
+4. Kunci entri harus sama persis dengan nama motif di `script.js`, termasuk tanda kutip seperti `Pa’tedong`.
+5. Simpan, lalu muat ulang halaman Live Server.
 
-## Catatan akurasi dan hak cipta
-Katalog galeri merupakan katalog eksplorasi, bukan pernyataan bahwa seluruh motif batik Indonesia telah tercatat tanpa pengecualian. Sebagian istilah di daerah Sulawesi dapat merujuk pada tenun atau ragam hias, bukan selalu teknik batik. Periksa rujukan dan hak penggunaan sebelum aplikasi dipublikasikan.
+Foto kurasi dimuat langsung dari situs asalnya. Situs tersebut dapat mengubah atau menghapus gambarnya, dan sebagian situs memblokir pemuatan dari luar. Jika gagal dimuat, aplikasi mencoba mencarinya di Wikimedia Commons.
 
+### Hak cipta dan keterbatasan
 
-## Perbaikan galeri V8
-- Galeri sekarang mengantre pencarian foto untuk seluruh kartu ketika galeri dibuka, bukan hanya kartu yang terlihat pada layar.
-- Maksimal tiga pencarian diproses bersamaan untuk mengurangi risiko pembatasan permintaan.
-- Foto tetap diambil dari Wikimedia Commons dan membutuhkan internet; kecocokan serta lisensi harus diperiksa melalui halaman sumber. Jika foto tidak ditemukan, kartu menyatakan statusnya dan tidak memakai sketsa sebagai pengganti.
-- Jalankan lewat VS Code Live Server (bukan membuka index.html langsung dengan file://).
+- Setiap foto Commons memiliki lisensinya sendiri. Periksa halaman sumbernya sebelum menerbitkan atau mengutip.
+- Pencocokan nama tidak membuktikan bahwa suatu foto menggambarkan motif yang tepat. Periksa juga keterangan motif dengan sumber budayanya.
+- Sebelum aplikasi dibagikan luas atau dipublikasikan, termasuk sebagai APK, pastikan setiap foto yang dipakai memiliki izin yang jelas dan cantumkan atribusinya.
 
-## Catatan galeri foto V9
-- Pencarian memakai kecocokan kata nama motif yang ketat.
-- Foto generik tidak digunakan untuk mengisi kartu motif tertentu.
-- Hasil rujukan tetap perlu diverifikasi pada halaman sumber.
-- Jika tidak ada hasil yang cukup cocok, aplikasi menyatakan foto belum terverifikasi dan tidak mengarang foto pengganti.
-- Jalankan melalui VS Code Live Server dan koneksi internet.
+### Cache dan batas permintaan
 
+Hasil pencarian Commons disimpan di perangkat selama 30 hari jika foto ditemukan, atau 1 hari jika tidak. Pencarian berjalan maksimal tiga sekaligus. Tombol **Coba lagi** memaksa pencarian ulang.
 
-## Pencarian Google Images
-Tautan “Cari di Google Images” membuka hasil pencarian berdasarkan nama motif dan wilayah. Google Images adalah mesin pencari, bukan API foto langsung; foto hasil pencarian tidak otomatis boleh disalin atau ditanamkan. Pastikan judul foto dan sumbernya cocok dengan motif sebelum digunakan.
+## Perbaikan pada Versi 10
 
+- Antrean foto sekarang berjalan saat halaman galeri dibuka. Sebelumnya antrean dijalankan sebelum kartu dibuat, sehingga foto tidak pernah dimuat.
+- Tombol **Studio** pada kartu galeri kembali berfungsi. Sebelumnya klik pada tombol tersebut dihentikan oleh kode lain.
+- Sketsa SVG buatan aplikasi dihapus dari galeri, dan folder `assets/gallery/` tidak lagi dipakai.
+- Kode galeri dipindahkan ke `gallery.js` agar lebih mudah dirawat.
+- Judul di manifest disamakan dengan judul aplikasi: "Menyibak Simetri dan Tauhid".
+- Navigasi halaman tidak lagi terpicu dua kali.
+- Referensi menambahkan Wikimedia Commons sebagai sumber foto.
 
-## Catatan pembaruan
-- Musik aplikasi menggunakan audio pengganti yang diberikan pengguna.
-- Galeri aplikasi difokuskan pada motif tekstil dan ragam hias Sulawesi Selatan sesuai cakupan buku.
-- Beranda diringkas menjadi empat pintasan utama: Ruang Belajar, Galeri Motif, Studio Kreasi, dan Game.
-- Menu Perjalanan Saya tidak lagi ditampilkan pada navigasi utama. Data skor/progres lokal lama tetap dipertahankan agar tidak menghapus data pengguna.
-- Setiap permainan kini dibuka pada layar permainan tersendiri dan menyediakan tombol kembali ke menu Game.
+## Catatan tentang katalog motif
 
+README versi sebelumnya menyebut galeri berisi 142 entri. Kode yang dikirim sebenarnya hanya memuat 9 motif Sulawesi Selatan, sesuai cakupan buku. Katalog se-Indonesia dengan sekitar 134 entri masih tersimpan di riwayat git (commit `7a84475`) jika suatu saat ingin dipulihkan.
+
+## Struktur proyek
+
+```
+index.html            halaman utama
+style.css             tampilan
+script.js             materi, studio, game, glosarium, referensi, tentang
+gallery.js            galeri motif dan pemuatan foto
+curated-photos.js     foto kurasi (diisi sendiri)
+manifest.webmanifest  pengaturan web app
+assets/               logo, sampul, ikon, dan musik
+```
+
+## Pengujian
+
+- Sintaks `script.js`, `gallery.js`, dan `curated-photos.js` diperiksa dengan `node --check`.
+- Aplikasi diuji di Chromium: seluruh halaman dibuka tanpa error, pencarian galeri, modal detail, tombol Studio, foto kurasi, pemuatan dari Commons, kondisi offline, dan tombol Coba lagi.
+- Respons Wikimedia dalam pengujian disimulasikan, karena pengujian tidak dijalankan dengan koneksi internet nyata. Belum diuji di perangkat Android.
+
+## Langkah berikutnya
+
+Setelah galeri diuji dengan koneksi internet dan kurasi foto selesai, aplikasi dapat dibungkus menjadi APK dengan Capacitor atau WebView Android. Foto dari web memerlukan internet. Jika ingin galeri tetap berfungsi tanpa internet, unduh foto yang izinnya jelas dan simpan di folder `assets/`.
